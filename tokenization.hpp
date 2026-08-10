@@ -80,11 +80,15 @@ class Tokenizer {
 
 				else {
 					std::cout << "some shit gone out " << std::endl;
-					exit(EXIT_FAILURE);
+					std::exit(EXIT_FAILURE);
 				}
 
 			}
 
+			if (Tokens.empty()){
+				std::cout << "the file is empty "<<std::endl;
+				std::exit(EXIT_FAILURE);
+			}
 
 			return Tokens ;
 		}
