@@ -13,7 +13,11 @@ enum class Tokentype {
 	space,
 	int_lit,
 	semicolon,
-	iden_
+	iden_,
+	l_paren,
+	r_paren,
+	let,
+	equals,
 };
 
 struct Token{
@@ -50,8 +54,13 @@ class Tokenizer {
 						buff.clear();
 
 					}
+
+					else if (buff == "let"){
+						Tokens.push_back({Tokentype::let});
+						buff.clear();
+					}
 					else {
-						Tokens.push_back({.name = Tokentype::int_lit ,.line=1,.value=buff});
+						Tokens.push_back({.name = Tokentype::iden_ ,.line=1,.value=buff});
 
 							buff.clear();
 					}
@@ -63,8 +72,23 @@ class Tokenizer {
 						buff.push_back(consume());
 					}
 					Tokens.push_back({Tokentype::int_lit ,1,buff});
+					buff.clear();
 
 
+				}
+				else if (peek().value() == '=') {
+					Tokens.push_back({Tokentype::equals});
+					consume();
+				}
+
+
+				else if(peek().value() == '('){
+					Tokens.push_back({Tokentype::l_paren});
+					consume();
+				}
+				else if (peek().value() == ')') {
+					Tokens.push_back({Tokentype ::r_paren});
+					consume();
 				}
 
 				else if (peek().value() ==';')
@@ -85,9 +109,9 @@ class Tokenizer {
 
 			}
 
-			if (Tokens.empty()){
-				std::cout << "the file is empty "<<std::endl;
-				std::exit(EXIT_FAILURE);
+			 if (Tokens.empty()){
+			 	std::cout << "the file is empty "<<std::endl;
+			 	std::exit(EXIT_FAILURE);
 			}
 
 			return Tokens ;

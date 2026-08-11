@@ -29,10 +29,12 @@ int main()
 	std::vector<Token> tokens = tokenizer.Tokenize();
 
 	Parser parse(tokens);
-	Exit exit__ = parse.parsing();
+	Node_prog program = parse.parsing();
 
-	genrate genrator (exit__);
-	genrator.genrate_to_asm();
+	genrate genrator_m (program);
+	genrator_m.genrate_to_asm();
+
+
 
 
 
